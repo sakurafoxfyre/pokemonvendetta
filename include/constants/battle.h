@@ -715,6 +715,11 @@ enum BattleEnvironments
 #define B_WIN_VS_OUTCOME_RIGHT   23
 #define B_WIN_MOVE_DESCRIPTION   24
 #define B_WIN_OAK_OLD_MAN        25
+#define B_WIN_SPEED_LIST_ONE     26
+#define B_WIN_SPEED_LIST_TWO     27
+#define B_WIN_SPEED_LIST_THREE   28
+#define B_WIN_SPEED_LIST_FOUR    29
+#define B_WIN_SPEED_LIST_FIVE    30
 
 // The following are duplicate id values for windows that Battle Arena uses differently.
 #define ARENA_WIN_PLAYER_NAME      15

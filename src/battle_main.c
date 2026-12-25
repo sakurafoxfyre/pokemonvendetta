@@ -357,6 +357,7 @@ const u8 *const gStatusConditionStringsTable[][2] =
 
 void CB2_InitBattle(void)
 {
+    DebugPrintf("%d", "CB2_InitBattle");
     if (!gTestRunnerEnabled)
         MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();
@@ -393,6 +394,7 @@ void CB2_InitBattle(void)
 
 static void CB2_InitBattleInternal(void)
 {
+    DebugPrintf("%d", "CB2_InitBattleInternal");
     s32 i;
 
     SetHBlankCallback(NULL);
@@ -545,6 +547,7 @@ static void CB2_InitBattleInternal(void)
 // For Vs Screen at link battle start
 static void BufferPartyVsScreenHealth_AtStart(void)
 {
+    DebugPrintf("%d", "BufferPartyVsScreenHealth_AtStart");
     u16 flags = 0;
     s32 i;
 
@@ -556,6 +559,7 @@ static void BufferPartyVsScreenHealth_AtStart(void)
 
 static void SetPlayerBerryDataInBattleStruct(void)
 {
+    DebugPrintf("%d", "SetPlayerBerryDataInBattleStruct");
     s32 i;
     struct BattleStruct *battleStruct = gBattleStruct;
     struct BattleEnigmaBerry *battleBerry = &battleStruct->multiBuffer.linkBattlerHeader.battleEnigmaBerry;
@@ -592,6 +596,7 @@ static void SetPlayerBerryDataInBattleStruct(void)
 
 static void SetAllPlayersBerryData(void)
 {
+    DebugPrintf("%d", "SetAllPlayersBerryData");
     s32 i, j;
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
@@ -704,6 +709,7 @@ static void SetAllPlayersBerryData(void)
 // This was inlined in Ruby/Sapphire
 static void FindLinkBattleMaster(u8 numPlayers, u8 multiPlayerId)
 {
+    DebugPrintf("%d", "FindLinkBattleMaster");
     u8 found = 0;
 
     // If player 1 is playing the minimum version, player 1 is master.
@@ -760,6 +766,7 @@ static void FindLinkBattleMaster(u8 numPlayers, u8 multiPlayerId)
 
 static void CB2_HandleStartBattle(void)
 {
+    DebugPrintf("%d", "CB2_HandleStartBattle");
     u8 playerMultiplayerId;
     u8 enemyMultiplayerId;
 
@@ -961,6 +968,7 @@ static void CB2_HandleStartBattle(void)
 
 static void CB2_HandleStartMultiPartnerBattle(void)
 {
+    DebugPrintf("%d", "CB2_HandleStartMultiPartnerBattle");
     u8 playerMultiplayerId;
     u8 partnerMultiplayerId;
 
@@ -1244,6 +1252,7 @@ static void CB2_HandleStartMultiPartnerBattle(void)
 
 static void SetMultiPartnerMenuParty(enum BattleTrainer trainer)
 {
+    DebugPrintf("%d", "SetMultiPartnerMenuParty");
     s32 i;
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -1265,6 +1274,7 @@ static void SetMultiPartnerMenuParty(enum BattleTrainer trainer)
 
 static void CB2_PreInitMultiBattle(void)
 {
+    DebugPrintf("%d", "CB2_PreInitMultiBattle");
     s32 i;
     u8 playerMultiplierId;
     s32 numPlayers = MAX_BATTLERS_COUNT;
@@ -1361,6 +1371,7 @@ static void CB2_PreInitMultiBattle(void)
 
 static void CB2_PreInitIngamePlayerPartnerBattle(void)
 {
+    DebugPrintf("%d", "CB2_PreInitIngamePlayerPartnerBattle");
     u32 *savedBattleTypeFlags;
     void (**savedCallback)(void);
 
@@ -1401,6 +1412,7 @@ static void CB2_PreInitIngamePlayerPartnerBattle(void)
 
 static void CB2_HandleStartMultiBattle(void)
 {
+    DebugPrintf("%d", "CB2_HandleStartMultiBattle");
     u8 playerMultiplayerId;
     s32 id;
     u8 var;
@@ -1629,6 +1641,7 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    DebugPrintf("%d", "BattleMainCB2");
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();
@@ -1647,6 +1660,7 @@ void BattleMainCB2(void)
 
 static void FreeRestoreBattleData(void)
 {
+    DebugPrintf("%d", "FreeRestoreBattleData");
     gMain.callback1 = gPreBattleCallback1;
     gScanlineEffect.state = 3;
     gMain.inBattle = FALSE;
@@ -1660,6 +1674,7 @@ static void FreeRestoreBattleData(void)
 
 void CB2_QuitRecordedBattle(void)
 {
+    DebugPrintf("%d", "CB2_QuitRecordedBattle");
     UpdatePaletteFade();
     if (!gPaletteFade.active)
     {
@@ -1689,6 +1704,7 @@ void CB2_QuitRecordedBattle(void)
 
 static u32 GeneratePartyHash(const struct Trainer *trainer, u32 i)
 {
+    DebugPrintf("%d", "GeneratePartyHash");
     const u8 *buffer = (const u8 *) &trainer->party[i];
     u32 n = sizeof(*trainer->party);
     return Crc32B(buffer, n);
@@ -1696,6 +1712,7 @@ static u32 GeneratePartyHash(const struct Trainer *trainer, u32 i)
 
 void ModifyPersonalityForNature(u32 *personality, u32 newNature)
 {
+    DebugPrintf("%d", "ModifyPersonalityForNature");
     u32 nature = GetNatureFromPersonality(*personality);
     s32 diff = abs((s32)nature - (s32)newNature);
     s32 sign = (nature > newNature) ? 1 : -1;
@@ -1709,6 +1726,7 @@ void ModifyPersonalityForNature(u32 *personality, u32 newNature)
 
 u32 GeneratePersonalityForGender(u32 gender, enum Species species)
 {
+    DebugPrintf("%d", "GeneratePersonalityForGender");
     const struct SpeciesInfo *speciesInfo = &gSpeciesInfo[species];
     if (gender == MON_GENDERLESS)
         return 0;
@@ -1720,6 +1738,7 @@ u32 GeneratePersonalityForGender(u32 gender, enum Species species)
 
 void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon *partyEntry)
 {
+    DebugPrintf("%d", "CustomTrianerPartyAssignMoves");
     bool32 noMoveSet = TRUE;
     u32 j;
 
@@ -1745,6 +1764,7 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
 
 void CustomTrainerPartyAssignMoveSet(struct Pokemon *mon, const struct TrainerMon *partyEntry, u16 setSelection) 
 {
+    DebugPrintf("%d", "CustomTrainerPartyAssignMoveSet");
     u32 j;
     
     for (j = 0; j < MAX_MON_MOVES; j++)
@@ -1757,6 +1777,7 @@ void CustomTrainerPartyAssignMoveSet(struct Pokemon *mon, const struct TrainerMo
 
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 halfTeam, u32 battleTypeFlags)
 {
+    DebugPrintf("%d", "CreateNPCTrainerPartyFromTrainer");
     //DebugPrintf("%d", "Creating NPC Pokemon party...");
     u32 personalityValue;
     s32 i;
@@ -2049,11 +2070,13 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
 
 static enum BattleTrainer GetBattlerTrainerFromParty(struct Pokemon *party)
 {
+    DebugPrintf("%d", "GetBattlerTrainerFromParty");
     return ((party - gParties[B_TRAINER_PLAYER]) / PARTY_SIZE);
 }
 
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    DebugPrintf("%d", "CreateNPCTrainerParty");
     u8 retVal;
     bool32 halfTeam = (BattleSideHasTwoTrainers(GetBattlerTrainerFromParty(party) & BIT_SIDE) && !AreMultiPartiesFullTeams());
 
@@ -2082,6 +2105,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 
 void CreateTrainerPartyForPlayer(void)
 {
+    DebugPrintf("%d", "CreateTrainerPartyForPlayer");
     Script_RequestEffects(SCREFF_V1);
 
     ZeroPlayerPartyMons();
@@ -2091,6 +2115,7 @@ void CreateTrainerPartyForPlayer(void)
 
 void VBlankCB_Battle(void)
 {
+    DebugPrintf("%d" "VBlankCB_Battle");
     // Change gRngSeed every vblank unless the battle could be recorded.
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED)))
         AdvanceRandom();
@@ -2115,11 +2140,13 @@ void VBlankCB_Battle(void)
 
 void SpriteCB_VsLetterDummy(struct Sprite *sprite)
 {
-
+    DebugPrintf("%d", "SpriteCB_VsLetterDummy");
+    DebugPrintf("%d", "Why the fuck is this triggering there's NOTHING in this fuction???");
 }
 
 static void SpriteCB_VsLetter(struct Sprite *sprite)
 {
+    DebugPrintf("%d", "SpriteCB_VsLetter");
     if (sprite->data[0] != 0)
         sprite->x = sprite->data[1] + ((sprite->data[2] & 0xFF00) >> 8);
     else
@@ -2138,6 +2165,7 @@ static void SpriteCB_VsLetter(struct Sprite *sprite)
 
 void SpriteCB_VsLetterInit(struct Sprite *sprite)
 {
+    DebugPrintf("%d", "SpriteCB_VsLetterInit");
     StartSpriteAffineAnim(sprite, 1);
     sprite->callback = SpriteCB_VsLetter;
     PlaySE(SE_MUGSHOT);
@@ -2145,6 +2173,7 @@ void SpriteCB_VsLetterInit(struct Sprite *sprite)
 
 static void BufferPartyVsScreenHealth_AtEnd(u8 taskId)
 {
+    DebugPrintf("%d", "BufferPartyVsScreenHealth_AtEnd");
     struct Pokemon *party1 = NULL;
     struct Pokemon *party2 = NULL;
     u8 multiplayerId = gBattleScripting.multiplayerId;
@@ -2184,6 +2213,7 @@ static void BufferPartyVsScreenHealth_AtEnd(u8 taskId)
 
 void CB2_InitEndLinkBattle(void)
 {
+    DebugPrintf("%d", "CB2_InitEndLinkBattle");
     s32 i;
     u8 taskId;
 
@@ -2261,6 +2291,7 @@ void CB2_InitEndLinkBattle(void)
 
 static void CB2_EndLinkBattle(void)
 {
+    DebugPrintf("%d", "CB2_EndLinkBattle");
     EndLinkBattleInSteps();
     AnimateSprites();
     BuildOamBuffer();
@@ -2271,6 +2302,7 @@ static void CB2_EndLinkBattle(void)
 
 static void EndLinkBattleInSteps(void)
 {
+    DebugPrintf("%d", "EndLinkBattleInSteps");
     s32 i;
 
     switch (gBattleCommunication[MULTIUSE_STATE])
@@ -2392,6 +2424,7 @@ static void EndLinkBattleInSteps(void)
 
 u32 GetBattleBgTemplateData(u8 arrayId, u8 caseId)
 {
+    DebugPrintf("%d", "GetBattleBgTemplateData");
     u32 ret = 0;
 
     switch (caseId)
@@ -2424,6 +2457,7 @@ u32 GetBattleBgTemplateData(u8 arrayId, u8 caseId)
 
 static void CB2_InitAskRecordBattle(void)
 {
+    DebugPrintf("%d", "CB2_InitAskRecordBattle");
     s32 i;
 
     SetHBlankCallback(NULL);
@@ -2457,6 +2491,7 @@ static void CB2_InitAskRecordBattle(void)
 
 static void CB2_AskRecordBattle(void)
 {
+    DebugPrintf("%d", "CB2_AskRecordBattle");
     AskRecordBattle();
     AnimateSprites();
     BuildOamBuffer();
@@ -2483,6 +2518,7 @@ static void CB2_AskRecordBattle(void)
 
 static void AskRecordBattle(void)
 {
+    DebugPrintf("%d", "AskRecordBattle");
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case STATE_INIT:
@@ -2652,6 +2688,7 @@ static void AskRecordBattle(void)
 
 static void TryCorrectShedinjaLanguage(struct Pokemon *mon)
 {
+    DebugPrintf("%d", "TryCorrectShedinjaLanguage");
     u8 nickname[POKEMON_NAME_LENGTH + 1];
     enum Language language = LANGUAGE_JAPANESE;
 
@@ -2666,6 +2703,7 @@ static void TryCorrectShedinjaLanguage(struct Pokemon *mon)
 
 u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId)
 {
+    DebugPrintf("%d", "GetBattleWindowTemplatePixelWidth");
     return gBattleWindowTemplates[windowsType][tableId].width * 8;
 }
 
@@ -2674,6 +2712,7 @@ u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId)
 
 void SpriteCB_WildMon(struct Sprite *sprite)
 {
+    DebugPrintf("%d", "SpriteCB_WildMon");
     sprite->callback = SpriteCB_MoveWildMonToRight;
     StartSpriteAnimIfDifferent(sprite, 0);
     if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
@@ -2687,6 +2726,7 @@ void SpriteCB_WildMon(struct Sprite *sprite)
 
 static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
+    DebugPrintf("%d", "SpriteCB_MoveWildMonToRight");
     if ((gIntroSlideFlags & 1) == 0)
     {
         if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
@@ -4075,6 +4115,7 @@ void SwitchTwoBattlersInParty(enum BattlerId battler, enum BattlerId battler2)
 
 void SwitchPartyOrder(enum BattlerId battler)
 {
+    DebugPrintf("%d", "SwitchPartyOrder");
     s32 i;
     u32 partyId1, partyId2;
 
